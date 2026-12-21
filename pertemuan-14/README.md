@@ -59,3 +59,25 @@ Penyaringan dilakukan berdasarkan periode yang dipilih. Hasil rincian dan rekapi
 Temuan atau keputusan khusus: Agregasi kendaraan, pembayaran, dan denda perlu dipisahkan (subquery/agregasi terpisah) agar relasi one-to-many tidak menggandakan hasil.
 Hal yang perlu diperhatikan saat implementasi: Konsistensi status pembayaran (`valid`), penanganan nilai NULL (`COALESCE`), validasi format tanggal `YYYY-MM-DD`, serta kesiapan aset Chart.js lokal pada AdminLTE 2.4.18.
 **Status Analisis:** Selesai
+
+## C. Implementasi Model Dasbor Analitik dan Laporan Transaksi
+
+### C.1. Implementasi Model Dasbor
+
+Model Dasbor diimplementasikan pada `application/models/Dasbor_model.php` menggunakan PHP dan MySQLi
+prepared statement.
+Model ini menyediakan method untuk:
+
+- `getRingkasan()` mengambil enam indikator dasbor berdasarkan periode dan kriteria pada kueri.
+- `getTransaksiPerStatus()` menghitung transaksi berdasarkan status penyewaan.
+- `getTransaksiPerPeriode()` mengelompokkan transaksi berdasarkan bulan tanggal mulai sewa.
+- `getPembayaranPerPeriode()` mengelompokkan pembayaran valid berdasarkan bulan waktu pembayaran.
+- `getLaporanTransaksi()` mengambil laporan transaksi beserta jumlah kendaraan, total pembayaran
+  valid, dan total denda.
+  Method `ambilSatuBaris()` dan `ambilSemuaBaris()` digunakan untuk menjalankan prepared statement dan
+  mengembalikan hasil kueri dalam bentuk array.
+  Pengolahan data menggunakan subquery dan fungsi agregasi. Pada laporan transaksi, agregasi
+  kendaraan, pembayaran, dan denda dilakukan secara terpisah agar relasi one-to-many tidak
+  menggandakan nilai agregat per transaksi.
+  Periode transaksi, kendaraan, transaksi selesai, dan denda mengikuti `t_sewa.tgl_mulai`. Periode
+  pembayaran mengikuti `t_bayar.tgl_wkt_byr` dengan status pembayaran `valid`.
