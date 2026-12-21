@@ -18,3 +18,44 @@
 - ...
   **Status Baseline P13:** [Siap Digunakan]
   **Catatan:** Seluruh hasil validasi baseline P13 berhasil dan aplikasi siap digunakan untuk pengembangan modul P14 (Dasbor Analitik dan Laporan Transaksi Berbasis MVC).
+
+## B. Analisis Kebutuhan Dasbor Analitik dan Laporan Transaksi
+
+### B.1. Kebutuhan Dasbor
+
+Dasbor menyajikan enam indikator utama:
+
+1. Total transaksi penyewaan.
+2. Total kendaraan yang disewa.
+3. Total pembayaran terverifikasi.
+4. Total nominal pembayaran terverifikasi.
+5. Total transaksi selesai.
+6. Total denda tercatat.
+   Visualisasi menggunakan **Doughnut Chart** untuk menampilkan jumlah transaksi berdasarkan status.
+
+### B.2. Kebutuhan Pengolahan Data
+
+Pengolahan data menggunakan tabel transaksi, penyewa, kendaraan, pembayaran, pengembalian, dan denda sesuai relasi basis data aplikasi.
+Dasar periode disesuaikan dengan jenis informasi:
+
+- Transaksi dan kendaraan: `t_sewa.tgl_mulai`.
+- Transaksi selesai dan denda: `t_kembali.tgl_wkt_blk` (catatan: pada kueri `Dasbor_model` di modul, acuan periode mengikuti `t_sewa.tgl_mulai` sesuai keselarasan implementasi).
+- Pembayaran: `t_bayar.tgl_wkt_byr`.
+  Pengolahan menggunakan JOIN, prepared statement, dan fungsi agregasi dengan memperhatikan kemungkinan penggandaan hasil akibat relasi antartabel.
+
+### B.3. Kebutuhan Laporan
+
+Laporan menyajikan informasi transaksi, penyewa, kendaraan, status transaksi, pembayaran, dan denda sesuai ketersediaan data.
+Penyaringan dilakukan berdasarkan periode yang dipilih. Hasil rincian dan rekapitulasi harus konsisten dengan data sumber.
+
+### B.4. Pembagian Tanggung Jawab MVC
+
+**Model:** mengambil dan mengolah data dasbor serta laporan.
+**Controller:** mengendalikan akses, memvalidasi parameter, dan menyiapkan data untuk View.
+**View:** menyajikan indikator, grafik donat, filter periode, dan laporan transaksi.
+
+### B.5. Catatan Analisis
+
+Temuan atau keputusan khusus: Agregasi kendaraan, pembayaran, dan denda perlu dipisahkan (subquery/agregasi terpisah) agar relasi one-to-many tidak menggandakan hasil.
+Hal yang perlu diperhatikan saat implementasi: Konsistensi status pembayaran (`valid`), penanganan nilai NULL (`COALESCE`), validasi format tanggal `YYYY-MM-DD`, serta kesiapan aset Chart.js lokal pada AdminLTE 2.4.18.
+**Status Analisis:** Selesai
