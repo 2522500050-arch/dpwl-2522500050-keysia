@@ -138,3 +138,31 @@ Perubahan meliputi:
 - Menampilkan penanda aktif pada menu sesuai route yang sedang dibuka.
 - Mempertahankan menu administrasi yang telah tersedia pada P1–P13.
   Navigasi menggunakan struktur menu AdminLTE 2.4.18 dan URL yang dibentuk melalui `site_url()`.
+
+### E.3. Pemeriksaan Route dan Navigasi
+
+Pemeriksaan dilakukan untuk memastikan route laporan telah diarahkan ke Controller yang sesuai dan navigasi P14 telah terintegrasi dengan struktur menu aplikasi.
+
+Aspek pemeriksaan meliputi:
+
+1. Route `admin/laporan/sewa` diarahkan ke `Laporan_controller/sewa`.
+2. Pemanggilan URL laporan mencapai proses pada method `sewa()`.
+3. Menu Laporan memiliki tautan menuju route `admin/laporan/sewa`.
+4. Menu Dasbor Analitik memiliki tautan menuju route dashboard.
+5. Route dan menu administrasi P1-P13 tetap dipertahankan.
+6. Pengendalian akses admin tetap mengikuti mekanisme autentikasi aplikasi.
+
+| No. | Aspek Pemeriksaan                   | Hasil Aktual                                                                                                                                                           | Status |
+| --- | ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
+| 1   | Pemetaan route laporan              | Route `admin/laporan/sewa` terdaftar di `routes.php` mengarah ke `Laporan_controller/sewa`.                                                                            | Sesuai |
+| 2   | Pemanggilan method `sewa()`         | Akses melalui `index.php/admin/laporan/sewa` masuk ke `Laporan_controller::sewa()` dan memunculkan pesan `View tidak ditemukan.` karena view belum dibuat (tahap F.2). | Sesuai |
+| 3   | Tautan menu Laporan                 | Submenu Laporan Sewa mengarah ke `site_url('admin/laporan/sewa')` dan aktif saat rute sesuai.                                                                          | Sesuai |
+| 4   | Tautan menu Dasbor Analitik         | Menu Dasbor Analitik mengarah ke `site_url('admin')` dengan penanda aktif sesuai rute.                                                                                 | Sesuai |
+| 5   | Keberlanjutan route dan menu P1-P13 | Menu dan fitur administrasi sebelumnya tetap tersedia dan dapat diakses.                                                                                               | Sesuai |
+| 6   | Pengendalian akses admin            | Akses terproteksi `require_admin_login()` dan sesi admin aktif.                                                                                                        | Sesuai |
+
+**Catatan temuan dan perbaikan:**
+
+- URL tanpa `index.php` (`localhost/dpwl-2522500050/admin/laporan/sewa`) sempat mengembalikan Not Found, sedangkan `index.php/admin/laporan/sewa` berhasil memanggil `Laporan_controller::sewa()` hingga tahap pemanggilan view (`admin/laporan_sewa`). Perlu cek konfigurasi `mod_rewrite`/Apache Laragon bila ingin memakai URL tanpa `index.php`.
+
+**Status Pemeriksaan E.3:** Sesuai
