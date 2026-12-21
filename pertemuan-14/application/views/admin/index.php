@@ -1,408 +1,211 @@
 <?php
-// Pastikan path menunjuk ke folder AdminLTE sesuai letak di folder public/assets/
-$adminlte_url = base_url('/template/AdminLTE-2.4.18/');
 require APPPATH . '/views/templates/header.php';
-require APPPATH . '/views/templates/sidebar.php';
 ?>
-
-<!-- Content Wrapper. Contains page content -->
+<script src="<?= htmlspecialchars($adminlte_url . 'bower_components/chart.js/Chart.js', ENT_QUOTES, 'UTF-8') ?>"></script>
+<?php
+require APPPATH . '/views/templates/sidebar.php';
+$ringkasan = $ringkasan ?? [];
+$errors = $errors ?? [];
+$filter = $filter ?? ['tanggal_mulai' => '', 'tanggal_selesai' => ''];
+$transaksiPerStatus = $transaksiPerStatus ?? [];
+$labelStatus = array_map(static fn(array $baris): string => (string) $baris['status_sewa'], $transaksiPerStatus);
+$nilaiStatus = array_map(static fn(array $baris): int => (int) $baris['jumlah'], $transaksiPerStatus);
+$paletStatus = [
+  ['fill' => 'rgba(0,166,90,0.78)', 'stroke' => '#008d4c'],
+  ['fill' => 'rgba(243,156,18,0.78)', 'stroke' => '#e08e0b'],
+  ['fill' => 'rgba(221,75,57,0.78)', 'stroke' => '#d73925'],
+  ['fill' => 'rgba(96,92,168,0.78)', 'stroke' => '#555299'],
+  ['fill' => 'rgba(0,192,239,0.78)', 'stroke' => '#00a7d0'],
+  ['fill' => 'rgba(160,133,63,0.78)', 'stroke' => '#8a4f2e'],
+  ['fill' => 'rgba(210,84,153,0.78)', 'stroke' => '#c13c85'],
+  ['fill' => 'rgba(57,204,204,0.78)', 'stroke' => '#27a9a9'],
+];
+$datasetStatus = [];
+foreach ($transaksiPerStatus as $indeks => $baris) {
+  $warna = $paletStatus[$indeks % count($paletStatus)];
+  $data = array_fill(0, count($transaksiPerStatus), 0);
+  $data[$indeks] = (int) $baris['jumlah'];
+  $datasetStatus[] = [
+    'label' => (string) $baris['status_sewa'],
+    'fillColor' => $warna['fill'],
+    'strokeColor' => $warna['stroke'],
+    'highlightFill' => $warna['stroke'],
+    'highlightStroke' => $warna['stroke'],
+    'data' => $data,
+  ];
+}
+$warnaGrafik = ['#00a65a', '#f39c12', '#dd4b39', '#605ca8', '#00c0ef', '#d81b60', '#777777', '#3c8dbc'];
+$opsiJson = JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT;
+?>
 <div class="content-wrapper">
-  <!-- Content Header (Page header) -->
   <section class="content-header">
-    <h1>
-      Page Header
-      <small>Optional description</small>
-    </h1>
+    <h1>Dasbor Analitik <small>Ringkasan operasional penyewaan kendaraan</small></h1>
     <ol class="breadcrumb">
-      <li><a href="#"><i class="fa fa-dashboard"></i> Level</a></li>
-      <li class="active">Here</li>
+      <li><a href="<?= htmlspecialchars(site_url('admin'), ENT_QUOTES, 'UTF-8') ?>"><i class="fa fa-dashboard"></i> Admin</a></li>
+      <li class="active">Dasbor Analitik</li>
     </ol>
   </section>
-
-  <!-- Main content -->
   <section class="content container-fluid">
-
-    <!-------------------------- 
-        | Your Page Content Here | 
-        -------------------------->
-
-    <p>
-      Login sebagai:
-      <strong><?= htmlspecialchars(
-                $username,
-                ENT_QUOTES,
-                'UTF-8'
-              ) ?></strong>
-    </p>
-
-    <form method="post"
-      action="<?= htmlspecialchars(
-                site_url('auth/logout'),
-                ENT_QUOTES,
-                'UTF-8'
-              ) ?>">
-      <button type="submit"
-        class="btn btn-danger">
-        Logout
-      </button>
-    </form>
-
-  </section>
-  <!-- /.content -->
-</div>
-<!-- /.content-wrapper -->
-<?php
-require APPPATH . '/views/templates/footer.php';
-?>
-
-
-<!DOCTYPE html>
-<html>
-
-<head>
-  <meta charset="utf-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <title>AdminLTE 2 | Starter</title>
-  <!-- Tell the browser to be responsive to screen width -->
-  <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
-
-  <link rel="stylesheet" href="<?= htmlspecialchars($adminlte_url . 'bower_components/bootstrap/dist/css/bootstrap.min.css', ENT_QUOTES, 'UTF-8') ?>">
-
-  <!-- Font Awesome -->
-  <link rel="stylesheet" href="<?= htmlspecialchars($adminlte_url . 'bower_components/font-awesome/css/font-awesome.min.css', ENT_QUOTES, 'UTF-8') ?>">
-
-  <!-- Ionicons -->
-  <link rel="stylesheet" href="<?= htmlspecialchars($adminlte_url . 'bower_components/Ionicons/css/ionicons.min.css', ENT_QUOTES, 'UTF-8') ?>">
-
-  <!-- Theme style -->
-  <link rel="stylesheet" href="<?= htmlspecialchars($adminlte_url . 'dist/css/AdminLTE.min.css', ENT_QUOTES, 'UTF-8') ?>">
-
-  <!-- AdminLTE Skins -->
-  <link rel="stylesheet" href="<?= htmlspecialchars($adminlte_url . 'dist/css/skins/skin-blue.min.css', ENT_QUOTES, 'UTF-8') ?>">
-
-  <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
-  <!--[if lt IE 9]> 
-  <script src="https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script> 
-  <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script> 
-  <![endif]-->
-
-  <!-- Google Font -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700,300italic,400italic,600italic">
-</head>
-
-<body class="hold-transition skin-blue sidebar-mini">
-  <div class="wrapper">
-
-    <!-- Main Header -->
-    <header class="main-header">
-
-      <!-- Logo -->
-      <a href="<?= htmlspecialchars(site_url('admin'), ENT_QUOTES, 'UTF-8') ?>" class="logo">
-        <!-- mini logo for sidebar mini 50x50 pixels -->
-        <span class="logo-mini"><b>A</b>LT</span>
-        <!-- logo for regular state and mobile devices -->
-        <span class="logo-lg"><b>Admin</b>LTE</span>
-      </a>
-
-      <!-- Header Navbar -->
-      <nav class="navbar navbar-static-top" role="navigation">
-        <!-- Sidebar toggle button-->
-        <a href="#" class="sidebar-toggle" data-toggle="push-menu" role="button">
-          <span class="sr-only">Toggle navigation</span>
-        </a>
-        <!-- Navbar Right Menu -->
-        <div class="navbar-custom-menu">
-          <ul class="nav navbar-nav">
-            <!-- Messages: style can be found in dropdown.less-->
-            <li class="dropdown messages-menu">
-              <!-- Menu toggle button -->
-              <a href="#" class="dropdown-toggle" data-toggle="dropdown">
-                <i class="fa fa-envelope-o"></i>
-                <span class="label label-success">4</span>
-              </a>
-              <ul class="dropdown-menu">
-                <li class="header">You have 4 messages</li>
-                <li>
-                  <!-- inner menu: contains the messages -->
-                  <ul class="menu">
-                    <li><!-- start message -->
-                      <a href="#">
-                        <div class="pull-left">
-                          <!-- User Image -->
-                          <img src="<?= htmlspecialchars($adminlte_url . 'dist/img/avatar2.png', ENT_QUOTES, 'UTF-8') ?>" class="img-circle" alt="User Image">
-                        </div>
-                        <!-- Message title and timestamp -->
-                        <h4>
-                          Support Team
-                          <small><i class="fa fa-clock-o"></i> 5 mins</small>
-                        </h4>
-                        <!-- The message -->
-                        <p>Why not buy a new awesome theme?</p>
-                      </a>
-                    </li>
-                    <!-- end message -->
-                  </ul>
-                  <!-- /.menu -->
-                </li>
-                <li class="footer"><a href="#">See All Messages</a></li>
-              </ul>
-            </li>
-            <!-- /.messages-menu -->
-
-            <!-- Notifications Menu -->
-            <li class="dropdown notifications-menu">
-              <!-- Menu toggle button -->
-              <a href="#" class="dropdown-toggle" data-toggle="dropdown">
-                <i class="fa fa-bell-o"></i>
-                <span class="label label-warning">10</span>
-              </a>
-              <ul class="dropdown-menu">
-                <li class="header">You have 10 notifications</li>
-                <li>
-                  <!-- Inner Menu: contains the notifications -->
-                  <ul class="menu">
-                    <li><!-- start notification -->
-                      <a href="#">
-                        <i class="fa fa-users text-aqua"></i> 5 new members joined today
-                      </a>
-                    </li>
-                    <!-- end notification -->
-                  </ul>
-                </li>
-                <li class="footer"><a href="#">View all</a></li>
-              </ul>
-            </li>
-
-            <!-- Tasks Menu -->
-            <li class="dropdown tasks-menu">
-              <!-- Menu Toggle Button -->
-              <a href="#" class="dropdown-toggle" data-toggle="dropdown">
-                <i class="fa fa-flag-o"></i>
-                <span class="label label-danger">9</span>
-              </a>
-              <ul class="dropdown-menu">
-                <li class="header">You have 9 tasks</li>
-                <li>
-                  <!-- Inner menu: contains the tasks -->
-                  <ul class="menu">
-                    <li><!-- Task item -->
-                      <a href="#">
-                        <h3>
-                          Design some buttons
-                          <small class="pull-right">20%</small>
-                        </h3>
-                        <div class="progress xs">
-                          <div class="progress-bar progress-bar-aqua" style="width: 20%" role="progressbar" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100">
-                            <span class="sr-only">20% Complete</span>
-                          </div>
-                        </div>
-                      </a>
-                    </li>
-                    <!-- end task item -->
-                  </ul>
-                </li>
-                <li class="footer">
-                  <a href="#">View all tasks</a>
-                </li>
-              </ul>
-            </li>
-
-            <!-- User Account Menu -->
-            <li class="dropdown user user-menu">
-              <!-- Menu Toggle Button -->
-              <a href="#" class="dropdown-toggle" data-toggle="dropdown">
-                <img src="<?= htmlspecialchars($adminlte_url . 'dist/img/avatar2.png', ENT_QUOTES, 'UTF-8') ?>" class="user-image" alt="User Image">
-                <span class="hidden-xs"><?= htmlspecialchars($username ?? 'Guest', ENT_QUOTES, 'UTF-8') ?></span>
-              </a>
-              <ul class="dropdown-menu">
-                <!-- The user image in the menu -->
-                <li class="user-header">
-                  <img src="<?= htmlspecialchars($adminlte_url . 'dist/img/avatar2.png', ENT_QUOTES, 'UTF-8') ?>" class="img-circle" alt="User Image">
-                  <p>
-                    <?= htmlspecialchars($username ?? 'Guest', ENT_QUOTES, 'UTF-8') ?> - Web Developer
-                    <small>Member since Nov. 2012</small>
-                  </p>
-                </li>
-                <!-- Menu Body -->
-                <li class="user-body">
-                  <div class="row">
-                    <div class="col-xs-4 text-center">
-                      <a href="#">Followers</a>
-                    </div>
-                    <div class="col-xs-4 text-center">
-                      <a href="#">Sales</a>
-                    </div>
-                    <div class="col-xs-4 text-center">
-                      <a href="#">Friends</a>
-                    </div>
-                  </div>
-                </li>
-                <!-- Menu Footer-->
-                <li class="user-footer">
-                  <div class="pull-left">
-                    <a href="#" class="btn btn-default btn-flat">Profile</a>
-                  </div>
-                  <div class="pull-right">
-                    <a href="#" class="btn btn-default btn-flat">Sign out</a>
-                  </div>
-                </li>
-              </ul>
-            </li>
-            <!-- Control Sidebar Toggle Button -->
-            <li>
-              <a href="#" data-toggle="control-sidebar"><i class="fa fa-gears"></i></a>
-            </li>
-          </ul>
-        </div>
-      </nav>
-    </header>
-
-    <!-- Left side column. contains the logo and sidebar -->
-    <aside class="main-sidebar">
-      <section class="sidebar">
-        <!-- Sidebar user panel -->
-        <div class="user-panel">
-          <div class="pull-left image">
-            <img src="<?= htmlspecialchars($adminlte_url . 'dist/img/avatar2.png', ENT_QUOTES, 'UTF-8') ?>" class="img-circle" alt="User Image">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="box box-primary">
+          <div class="box-header with-border">
+            <h3 class="box-title"><i class="fa fa-filter"></i> Filter Periode Dasbor</h3>
           </div>
-          <div class="pull-left info">
-            <p>
-              Login sebagai:
-              <strong><?= htmlspecialchars($username ?? 'Guest', ENT_QUOTES, 'UTF-8') ?></strong>
-            </p>
-            <a href="#"><i class="fa fa-circle text-success"></i> Online</a>
-          </div>
-        </div>
-
-        <!-- search form -->
-        <form action="#" method="get" class="sidebar-form">
-          <div class="input-group">
-            <input type="text" name="q" class="form-control" placeholder="Search...">
-            <span class="input-group-btn">
-              <button type="submit" name="search" id="search-btn" class="btn btn-flat"><i class="fa fa-search"></i></button>
-            </span>
-          </div>
-        </form>
-
-        <!-- Sidebar Menu -->
-        <ul class="sidebar-menu" data-widget="tree">
-          <li class="header">HEADER</li>
-          <li class="active"><a href="#"><i class="fa fa-link"></i> <span>Link</span></a></li>
-          <li><a href="#"><i class="fa fa-link"></i> <span>Another Link</span></a></li>
-          <li class="treeview">
-            <a href="#"><i class="fa fa-link"></i> <span>Multilevel</span>
-              <span class="pull-right-container">
-                <i class="fa fa-angle-left pull-right"></i>
-              </span>
-            </a>
-            <ul class="treeview-menu">
-              <li><a href="#">Link in level 2</a></li>
-              <li><a href="#">Link in level 2</a></li>
-            </ul>
-          </li>
-        </ul>
-      </section>
-    </aside>
-
-    <!-- Content Wrapper -->
-    <div class="content-wrapper">
-      <section class="content-header">
-        <h1>
-          Page Header
-          <small>Optional description</small>
-        </h1>
-        <ol class="breadcrumb">
-          <li><a href="#"><i class="fa fa-dashboard"></i> Level</a></li>
-          <li class="active">Here</li>
-        </ol>
-      </section>
-
-      <!-- Main content -->
-      <section class="content container-fluid">
-        <p>
-          Login sebagai:
-          <strong><?= htmlspecialchars($username ?? 'Guest', ENT_QUOTES, 'UTF-8') ?></strong>
-        </p>
-
-        <form method="post" action="<?= htmlspecialchars(site_url('auth/logout'), ENT_QUOTES, 'UTF-8') ?>">
-          <button type="submit" class="btn btn-danger">
-            Logout
-          </button>
-        </form>
-      </section>
-    </div>
-
-    <!-- Main Footer -->
-    <footer class="main-footer">
-      <div class="pull-right hidden-xs">
-        Anything you want
-      </div>
-      <strong>Copyright &copy; 2016 <a href="#">Company</a>.</strong> All rights reserved.
-    </footer>
-
-    <!-- Control Sidebar -->
-    <aside class="control-sidebar control-sidebar-dark">
-      <ul class="nav nav-tabs nav-justified control-sidebar-tabs">
-        <li class="active"><a href="#control-sidebar-home-tab" data-toggle="tab"><i class="fa fa-home"></i></a></li>
-        <li><a href="#control-sidebar-settings-tab" data-toggle="tab"><i class="fa fa-gears"></i></a></li>
-      </ul>
-      <div class="tab-content">
-        <div class="tab-pane active" id="control-sidebar-home-tab">
-          <h3 class="control-sidebar-heading">Recent Activity</h3>
-          <ul class="control-sidebar-menu">
-            <li>
-              <a href="javascript:;">
-                <i class="menu-icon fa fa-birthday-cake bg-red"></i>
-                <div class="menu-info">
-                  <h4 class="control-sidebar-subheading">Langdon's Birthday</h4>
-                  <p>Will be 23 on April 24th</p>
+          <form method="get" action="<?= htmlspecialchars(site_url('admin'), ENT_QUOTES, 'UTF-8') ?>">
+            <div class="box-body">
+              <div class="row">
+                <div class="col-md-4">
+                  <div class="form-group"><label for="tanggal_mulai">Tanggal Mulai</label><input type="date" class="form-control" id="tanggal_mulai" name="tanggal_mulai" value="<?= htmlspecialchars($filter['tanggal_mulai'], ENT_QUOTES, 'UTF-8') ?>" required></div>
                 </div>
-              </a>
-            </li>
-          </ul>
-
-          <h3 class="control-sidebar-heading">Tasks Progress</h3>
-          <ul class="control-sidebar-menu">
-            <li>
-              <a href="javascript:;">
-                <h4 class="control-sidebar-subheading">
-                  Custom Template Design
-                  <span class="pull-right-container">
-                    <span class="label label-danger pull-right">70%</span>
-                  </span>
-                </h4>
-                <div class="progress progress-xxs">
-                  <div class="progress-bar progress-bar-danger" style="width: 70%"></div>
+                <div class="col-md-4">
+                  <div class="form-group"><label for="tanggal_selesai">Tanggal Selesai</label><input type="date" class="form-control" id="tanggal_selesai" name="tanggal_selesai" value="<?= htmlspecialchars($filter['tanggal_selesai'], ENT_QUOTES, 'UTF-8') ?>" required></div>
                 </div>
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        <div class="tab-pane" id="control-sidebar-stats-tab">Stats Tab Content</div>
-
-        <div class="tab-pane" id="control-sidebar-settings-tab">
-          <form method="post">
-            <h3 class="control-sidebar-heading">General Settings</h3>
-            <div class="form-group">
-              <label class="control-sidebar-subheading">
-                Report panel usage
-                <input type="checkbox" class="pull-right" checked>
-              </label>
-              <p>Some information about this general settings option</p>
+                <div class="col-md-4">
+                  <div class="form-group"><label> </label>
+                    <div><button type="submit" class="btn btn-primary"><i class="fa fa-search"></i> Terapkan Filter</button> <a href="<?= htmlspecialchars(site_url('admin'), ENT_QUOTES, 'UTF-8') ?>" class="btn btn-default">Periode Bulan Ini</a></div>
+                  </div>
+                </div>
+              </div>
             </div>
           </form>
         </div>
       </div>
-    </aside>
-
-    <div class="control-sidebar-bg"></div>
-  </div>
-
-  <!-- REQUIRED JS SCRIPTS -->
-  <script src="<?= htmlspecialchars($adminlte_url . 'bower_components/jquery/dist/jquery.min.js', ENT_QUOTES, 'UTF-8') ?>"></script>
-  <script src="<?= htmlspecialchars($adminlte_url . 'bower_components/bootstrap/dist/js/bootstrap.min.js', ENT_QUOTES, 'UTF-8') ?>"></script>
-  <script src="<?= htmlspecialchars($adminlte_url . 'dist/js/adminlte.min.js', ENT_QUOTES, 'UTF-8') ?>"></script>
-</body>
-
-</html>
+    </div>
+    <?php if ($errors !== []): ?><div class="alert alert-danger"><strong>Data belum dapat ditampilkan.</strong>
+        <ul><?php foreach ($errors as $pesan): ?><li><?= htmlspecialchars($pesan, ENT_QUOTES, 'UTF-8') ?></li><?php endforeach; ?></ul>
+      </div><?php endif; ?>
+    <div class="row">
+      <div class="col-lg-3 col-xs-6">
+        <div class="small-box bg-aqua">
+          <div class="inner">
+            <h3><?= number_format((int) ($ringkasan['total_transaksi'] ?? 0), 0, ',', '.') ?></h3>
+            <p>Total Transaksi</p>
+          </div>
+          <div class="icon"><i class="fa fa-file-text-o"></i></div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-xs-6">
+        <div class="small-box bg-green">
+          <div class="inner">
+            <h3><?= number_format((int) ($ringkasan['total_kendaraan_disewa'] ?? 0), 0, ',', '.') ?></h3>
+            <p>Kendaraan Disewa</p>
+          </div>
+          <div class="icon"><i class="fa fa-car"></i></div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-xs-6">
+        <div class="small-box bg-yellow">
+          <div class="inner">
+            <h3><?= number_format((int) ($ringkasan['total_pembayaran_valid'] ?? 0), 0, ',', '.') ?></h3>
+            <p>Pembayaran Terverifikasi</p>
+          </div>
+          <div class="icon"><i class="fa fa-check-circle"></i></div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-xs-6">
+        <div class="small-box bg-red">
+          <div class="inner">
+            <h3>Rp <?= number_format((int) ($ringkasan['nominal_pembayaran_valid'] ?? 0), 0, ',', '.') ?></h3>
+            <p>Nominal Pembayaran Valid</p>
+          </div>
+          <div class="icon"><i class="fa fa-money"></i></div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-xs-6">
+        <div class="small-box bg-purple">
+          <div class="inner">
+            <h3><?= number_format((int) ($ringkasan['total_transaksi_selesai'] ?? 0), 0, ',', '.') ?></h3>
+            <p>Transaksi Selesai</p>
+          </div>
+          <div class="icon"><i class="fa fa-flag-checkered"></i></div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-xs-6">
+        <div class="small-box bg-maroon">
+          <div class="inner">
+            <h3><?= number_format((int) ($ringkasan['total_denda'] ?? 0), 0, ',', '.') ?></h3>
+            <p>Denda Tercatat</p>
+          </div>
+          <div class="icon"><i class="fa fa-exclamation-triangle"></i></div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12">
+        <div class="box box-info">
+          <div class="box-header with-border">
+            <h3 class="box-title">Transaksi Berdasarkan Status</h3>
+          </div>
+          <div class="box-body">
+            <?php if ($labelStatus): ?>
+              <div class="row" style="display: flex; flex-wrap:wrap; align-items:center;">
+                <div class="col-md-8" style="height: 340px; position:relative;">
+                  <canvas id="grafikStatus" style="width: 100%; height:100%;"></canvas>
+                </div>
+                <div class="col-md-4" style="padding: 20px 15px;">
+                  <h4 style="margin-top:0; margin-bottom: 18px;">Keterangan Status</h4>
+                  <?php foreach ($labelStatus as $indeks => $label): ?>
+                    <div style="display: flex; align-items: center; justify-content: space-between; gap:12px; padding:10px 0; border-bottom:1px solid #f4f4f4;">
+                      <div style="display: flex; align-items:center; gap: 9px; min-width:0;">
+                        <span aria-hidden="true" style="display:inline-block; width: 14px; height:14px; flex:0 0 14px; border-radius: 3px; background: <?= htmlspecialchars($warnaGrafik[$indeks % count($warnaGrafik)], ENT_QUOTES, 'UTF-8') ?>;"></span>
+                        <span style="overflow-wrap:anywhere;"><?= htmlspecialchars($label, ENT_QUOTES, 'UTF-8') ?></span>
+                      </div>
+                      <strong style="font-size:16px;"><?= number_format((int) $nilaiStatus[$indeks], 0, ',', '.') ?></strong>
+                    </div>
+                  <?php endforeach; ?>
+                  <div style="display: flex; justify-content: space-between; padding-top: 14px; font-size:15px;">
+                    <strong>Total Transaksi</strong>
+                    <strong><?= number_format(array_sum($nilaiStatus), 0, ',', '.') ?></strong>
+                  </div>
+                </div>
+              </div>
+            <?php else: ?>
+              <div class="text-muted text-center" style="padding:40px 0;">Tidak ada data transaksi pada periode ini.</div>
+            <?php endif; ?>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<script>
+  (function() {
+    var labelStatus = <?= json_encode($labelStatus, $opsiJson) ?>;
+    var nilaiStatus = <?= json_encode($nilaiStatus, $opsiJson) ?>;
+    var warna = <?= json_encode($warnaGrafik, $opsiJson) ?>;
+    if (typeof Chart === 'undefined' || !Chart.types || !labelStatus.length) {
+      return;
+    }
+    var canvas = document.getElementById('grafikStatus');
+    if (!canvas) return;
+    var dataStatus = labelStatus.map(function(label, index) {
+      var color = warna[index % warna.length];
+      return {
+        value: Number(nilaiStatus[index]) || 0,
+        color: color,
+        highlight: color,
+        label: label
+      };
+    });
+    try {
+      var konteks = canvas.getContext('2d');
+      if (!konteks) throw new Error('Canvas 2D tidak tersedia.');
+      new Chart(konteks).Doughnut(dataStatus, {
+        responsive: true,
+        maintainAspectRatio: false,
+        segmentShowStroke: true,
+        segmentStrokeColor: '#fff',
+        segmentStrokeWidth: 2,
+        showTooltips: false
+      });
+    } catch (error) {
+      console.error('Gagal membuat grafik transaksi berdasarkan status:', error);
+      var pesan = document.createElement('p');
+      pesan.className = 'text-warning text-center';
+      pesan.textContent = 'Grafik tidak dapat ditampilkan. Periksa pustaka Chart.js.';
+      canvas.parentNode.replaceChild(pesan, canvas);
+    }
+  })();
+</script>
+<?php require APPPATH . '/views/templates/footer.php'; ?>
