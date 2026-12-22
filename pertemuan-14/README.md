@@ -200,3 +200,23 @@ Hasil implementasi meliputi:
 
 - ...
   **Status Implementasi:** [Selesai]
+
+### F.3. Pengujian View Dasbor dan Laporan Sewa
+
+| No. | Skenario                                        | Hasil Aktual                                                                                                                                                                                                                                                                                                  | Status |
+| --- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
+| 1   | Menampilkan dasbor analitik                     | Halaman `/admin` tampil dengan tema AdminLTE dan 6 kartu indikator: Total Transaksi `2`, Kendaraan Disewa `3`, Pembayaran Terverifikasi `4`, Nominal Pembayaran Valid `Rp 1.607.000`, Transaksi Selesai `1`, dan Denda Tercatat `1`.                                                                          | Sesuai |
+| 2   | Filter periode dasbor                           | Rentang `01/12/2026` s.d. `22/12/2026` diterapkan melalui GET dan menampilkan ringkasan indikator serta grafik sesuai periode.                                                                                                                                                                                | Sesuai |
+| 3   | Menampilkan grafik transaksi berdasarkan status | Grafik Doughnut tampil dengan keterangan `aktif`: `1`, `selesai`: `1`, dan Total Transaksi `2`.                                                                                                                                                                                                               | Sesuai |
+| 4   | Menampilkan halaman Laporan Sewa                | Menu **Laporan > Laporan Sewa** mengarah ke `/admin/laporan/sewa` dan menampilkan filter, ringkasan, serta tabel laporan (badge `2 transaksi`).                                                                                                                                                               | Sesuai |
+| 5   | Filter periode laporan                          | Rentang `01/12/2026` s.d. `22/12/2026` diterapkan dan menyaring data `INV/20261216/01` serta `INV/20261201/01`.                                                                                                                                                                                               | Sesuai |
+| 6   | Menampilkan ringkasan pembayaran dan denda      | Info-box menampilkan Total Pembayaran Sewa `Rp 1.355.000` (akumulasi baris laporan: `Rp 500.000` + `Rp 855.000`) dan Total Denda `Rp 0`.                                                                                                                                                                      | Sesuai |
+| 7   | Menampilkan tabel laporan transaksi             | Seluruh kolom tampil rapi: `INV/20261216/01` (Keysia Riski Amalia / `Keysiariski_`, `2026-12-16` s.d. `2026-12-17`, `12:46:13`, `1` kendaraan, `selesai`, `Rp 500.000`, denda `Rp 0`) dan `INV/20261201/01` (`2026-12-01` s.d. `2026-12-04`, `00:28:02`, `2` kendaraan, `aktif`, `Rp 855.000`, denda `Rp 0`). | Sesuai |
+| 8   | Pengujian regresi menu dan fitur P1-P13         | Menu Manajemen Admin, Manajemen Kendaraan, Verifikasi Pembayaran, Pelunasan Transaksi, Serah Terima, Pengembalian Kendaraan, Denda Keterlambatan, dan Logout tetap tersedia.                                                                                                                                  | Sesuai |
+
+Catatan pengujian:
+
+- Tanggal pengujian: 22 Desember 2026
+- Data uji: Periode `01/12/2026` s.d. `22/12/2026` pada workspace `dpwl-2522500050` (`INV/20261216/01` dan `INV/20261201/01`)
+- Temuan: Terdapat selisih nilai antara kartu Nominal Pembayaran Valid di Dasbor Analitik (`Rp 1.607.000`, 4 pembayaran valid) dengan Total Pembayaran Sewa di Laporan Sewa (`Rp 1.355.000` dari penjumlahan 2 baris transaksi), serta Denda Tercatat `1` di dasbor sementara Total Denda pada laporan periode ini `Rp 0` (mengikuti perbedaan dasar tanggal/relasi kueri pada modul).
+- Perbaikan: Belum dilakukan perubahan kode; dicatat sebagai observasi kesesuaian dasar perhitungan antar-halaman.
