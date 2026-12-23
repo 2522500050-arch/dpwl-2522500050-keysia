@@ -24,3 +24,23 @@ Di config/routes.php, tambahkan di bawah route P14:
 php
 // Route P15 - Cetak Bukti Laporan Sewa
 $route['admin/laporan/sewa/cetak'] = 'Laporan_controller/cetak';
+
+Tahap 2 - Mengubah controller
+
+Di controllers/Laporan_controller.php:
+
+Isi method sewa() yang lama (cek login, validasi tanggal, ambil data, hitung total) dipindahkan ke method private siapkanLaporan(): array.
+siapkanLaporan() mengembalikan data dengan return, tidak langsung memanggil view.
+sewa() dan method baru cetak() memakai data yang sama:
+php
+public function sewa(): void
+{
+$this->view('admin/laporan_sewa', $this->siapkanLaporan());
+}
+
+public function cetak(): void
+{
+$this->view('admin/laporan_sewa_cetak', $this->siapkanLaporan());
+}
+
+Dengan cara ini, angka di halaman laporan dan di hasil cetak dihitung oleh kode yang sama.
