@@ -58,3 +58,12 @@ php
 <?php endif; ?>
 
 http_build_query($filter) membawa tanggal mulai dan tanggal selesai ke halaman cetak. Tombol disembunyikan jika tanggal tidak valid.
+
+Tahap 4 - Membuat halaman cetak
+
+Buat file views/admin/laporan_sewa_cetak.php yang berisi:
+
+Judul Laporan Sewa Kendaraan dan periode.
+Ringkasan: total pembayaran valid, total denda, dan jumlah transaksi.
+Tabel rincian transaksi.
+Tombol Cetak / Simpan sebagai PDF (window.print()) dan Kembali ke Laporan.
