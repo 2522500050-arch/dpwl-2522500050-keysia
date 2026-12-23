@@ -83,9 +83,9 @@ Klik Cetak Laporan.
 Klik Cetak / Simpan sebagai PDF.
 Pada Destination, pilih Save as PDF. Matikan Headers and footers, centang Background graphics, lalu klik Save.
 Daftar Pengujian
-[ ] Tombol Cetak Laporan tampil di halaman Laporan Sewa.
-[ ] Periode di halaman cetak sama dengan filter.
-[ ] Total pembayaran, total denda, dan jumlah transaksi sama dengan halaman laporan.
-[ ] Periode tanpa transaksi menampilkan pesan data kosong.
-[ ] Sidebar dan tombol tidak ikut tercetak.
-[ ] PDF berhasil disimpan.
+[ Berhasil] Tombol Cetak Laporan tampil di halaman Laporan Sewa.
+[ Berhasil] Periode di halaman cetak sama dengan filter.
+[ Berhasil] Total pembayaran, total denda, dan jumlah transaksi sama dengan halaman laporan.
+[ Berhasil] Periode tanpa transaksi menampilkan pesan data kosong.
+[ Berhasil] Sidebar dan tombol tidak ikut tercetak.
+[ Berhasil] PDF berhasil disimpan.
