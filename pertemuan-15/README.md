@@ -44,3 +44,17 @@ $this->view('admin/laporan_sewa_cetak', $this->siapkanLaporan());
 }
 
 Dengan cara ini, angka di halaman laporan dan di hasil cetak dihitung oleh kode yang sama.
+
+Tahap 3 - Menambahkan tombol Cetak Laporan
+
+Di views/admin/laporan_sewa.php, tambahkan setelah tombol Periode Bulan Ini:
+
+php
+
+<?php if (!$errors): ?>
+  <a href="<?= $e(site_url('admin/laporan/sewa/cetak') . '?' . http_build_query($filter)) ?>" class="btn btn-success">
+    <i class="fa fa-print"></i> Cetak Laporan
+  </a>
+<?php endif; ?>
+
+http_build_query($filter) membawa tanggal mulai dan tanggal selesai ke halaman cetak. Tombol disembunyikan jika tanggal tidak valid.
