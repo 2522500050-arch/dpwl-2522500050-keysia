@@ -67,3 +67,25 @@ Judul Laporan Sewa Kendaraan dan periode.
 Ringkasan: total pembayaran valid, total denda, dan jumlah transaksi.
 Tabel rincian transaksi.
 Tombol Cetak / Simpan sebagai PDF (window.print()) dan Kembali ke Laporan.
+
+Tahap 5 - Mengatur tampilan cetak
+
+Bagian <style> pada halaman cetak mengatur:
+
+@page { size: A4 landscape; } agar tabel muat.
+@media print untuk menyembunyikan header, sidebar, footer, dan tombol (.no-print).
+Cara Menggunakan
+Jalankan Apache dan MySQL.
+Buka http://localhost/dpwl-2522500050/admin, lalu login sebagai admin.
+Pilih menu Laporan > Laporan Sewa.
+Isi Tanggal Mulai dan Tanggal Selesai, lalu klik Terapkan Filter.
+Klik Cetak Laporan.
+Klik Cetak / Simpan sebagai PDF.
+Pada Destination, pilih Save as PDF. Matikan Headers and footers, centang Background graphics, lalu klik Save.
+Daftar Pengujian
+[ ] Tombol Cetak Laporan tampil di halaman Laporan Sewa.
+[ ] Periode di halaman cetak sama dengan filter.
+[ ] Total pembayaran, total denda, dan jumlah transaksi sama dengan halaman laporan.
+[ ] Periode tanpa transaksi menampilkan pesan data kosong.
+[ ] Sidebar dan tombol tidak ikut tercetak.
+[ ] PDF berhasil disimpan.
